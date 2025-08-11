@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 25px;
+    }
+    h1 {
+        color: navy;
+        font-size: 20px;
+        margin: 0 0 10px 0;
+    }
+    h3 {
+        font-size: 14px;
+        margin: 10px 0 5px 0;
+    }
+    p {
+        font-size: 12px;
+        margin: 2px 0;
+    }
+    ul {
+        padding-left: 18px;
+        margin: 5px 0 10px 0;
+    }
+    li {
+        font-size: 11px;
+        margin-bottom: 2px;
+    }
+    .image-section {
+        margin-top: 10px;
+    }
+    .image-section img {
+        margin-top: 5px;
+    }
+</style>
+</head>
+<body>
+    <h1>✈ Aircraft Defect Detection Report</h1>
+
+    <!-- 1. Generated Timestamp -->
+    <p><strong>Generated on:</strong> {{ date }}</p>
+
+    <!-- 2. Inspection Snapshot -->
+    <h3>📷 Inspection Snapshot:</h3>
+    <p>This image shows detected defects outlined with green bounding boxes.</p>
+    <img src="{{ image_path }}" width="350" style="display: block; margin: 0 auto;" />
+
+    <!-- 3. Detected Defects List -->
+    <h3>🛠 Detected Defects:</h3>
+    <ul class="defect-list">
+        {% for label in labels %}
+            <li>{{ label }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- 4. Defect Summary -->
+    <h3>📌 Defect Summary:</h3>
+    <ul>
+        {% for key, count in defect_counts.items %}
+            <li>{{ key }}: {{ count }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- 5. Risk Assessment -->
+    <h3>⚠ Risk Assessment:</h3>
+    {% if is_dangerous %}
+        <p style="color: red;"><strong>⚠ Critical maintenance required!</strong> Severe defects like cracks or missing-heads were detected.</p>
+    {% else %}
+        <p style="color: green;"><strong>🟢 No critical risks detected.</strong></p>
+    {% endif %}
+</body>
+</html>

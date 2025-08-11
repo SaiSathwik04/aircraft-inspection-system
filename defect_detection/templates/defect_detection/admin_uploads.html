@@ -1,0 +1,149 @@
+<style>
+  .summary-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f9fafb;
+    padding: 2rem;
+  }
+
+  .summary-heading {
+    font-size: 1.875rem;
+    font-weight: 800;
+    text-align: center;
+    color: #1f2937;
+    margin-bottom: 2rem;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .history-table {
+    min-width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+  }
+
+  .history-table th {
+    background-color: #f3f4f6;
+    padding: 0.75rem 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    color: #4b5563;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .history-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+    vertical-align: top;
+  }
+
+  .history-table .text-center {
+    text-align: center;
+  }
+
+  .history-table tbody tr:hover {
+    background-color: #eff6ff;
+  }
+
+  .thumbnail-image {
+    height: 10rem;
+    width: auto;
+    max-width: 16rem;
+    object-fit: contain;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    margin: auto;
+    display: block;
+  }
+
+  .predictions-list, .summary-list {
+    list-style-position: inside;
+    list-style-type: disc;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    color: #374151;
+  }
+
+  .download-button {
+    display: inline-block;
+    background-color: #10b981;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .download-button:hover {
+    background-color: #059669;
+  }
+</style>
+
+<div class="summary-container">
+  <h2 class="summary-heading">🧑‍💼 All Uploads (Admin View)</h2>
+
+  <div class="table-wrapper">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Inspector</th>
+          <th class="text-center">Image</th>
+          <th>Predictions</th>
+          <th>Prediction Summary</th>
+          <th>Date</th>
+          <th class="text-center">PDF</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in records %}
+        <tr>
+          <!-- Inspector Username -->
+          <td>{{ record.inspector.username }}</td>
+
+          <!-- Image -->
+          <td>
+            <img src="{{ record.result_image_path }}" alt="Detected" class="thumbnail-image" />
+          </td>
+
+          <!-- Full Prediction List -->
+          <td>
+            <ul class="predictions-list">
+              {% for item in record.predictions_list %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </td>
+
+          <!-- Prediction Summary -->
+          <td>
+            <ul class="summary-list">
+              {% for item in record.prediction_summary_list %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </td>
+
+          <!-- Upload Date -->
+          <td style="white-space: nowrap; font-size: 0.875rem; color: #6b7280;">
+            {{ record.upload_datetime|date:"Y-m-d H:i" }}
+          </td>
+
+          <!-- PDF Download -->
+          <td class="text-center">
+            <a href="{{ record.pdf_path }}" class="download-button">Download</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
